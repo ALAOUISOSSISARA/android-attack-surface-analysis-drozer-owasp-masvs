@@ -1,0 +1,8 @@
+ID,Composant,Vulnérabilité,Confiance,Sévérité,Impact,Recommandation,Statut
+V1,DBContentProvider /Passwords,URI accessible sans permission,Élevée,Critique,Fuite de tous les mots de passe (service/username/password/email),Ajouter permission de lecture sur /Passwords,À corriger
+V2,DBContentProvider /Keys/,URI /Keys/ accessible sans permission,Élevée,Critique,Fuite des clés de chiffrement (Password/pin),Ajouter READ_KEYS sur /Keys/,À corriger
+V3,PWList Activity,Exportée sans protection,Élevée,Élevée,Contournement authentification - accès direct à la liste des mots de passe,exported=false,À corriger
+V4,FileBackupProvider,Aucune permission lecture/écriture,Élevée,Élevée,Accès aux fichiers de backup de l'application,exported=false,À corriger
+V5,AuthService,Service exporté sans validation d'intent,Moyenne,Élevée,Appel direct au service d'authentification,Implémenter validation d'intent + permission,À corriger
+V6,CryptoService,Service exporté sans permission,Moyenne,Moyenne,Accès direct au service de chiffrement,Ajouter permission signature-level,À corriger
+V7,FileSelectActivity,Exportée sans protection,Élevée,Moyenne,Accès direct à la sélection de fichiers,exported=false,À corriger
